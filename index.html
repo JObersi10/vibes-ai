@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10120f">
+  <title>BuildLab — Hardware Idea Engine</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-icon">✳</span>
+      BUILDLAB<span class="brand-muted">/</span>
+    </a>
+    <span class="top-label">HARDWARE IDEA ENGINE v2.0</span>
+    <span class="online"><i></i> OFFLINE ENGINE</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow"><span></span> YOUR NEXT EXPERIMENT STARTS HERE</div>
+      <h1>Make something<br><span>that shouldn't exist.</span></h1>
+      <p>Unexpected hardware projects. Real components. Actual things you can build.</p>
+    </section>
+
+    <section class="workspace">
+      <aside class="panel controls">
+        <div class="section-heading">
+          <span>01 / CONFIGURE YOUR BUILD</span>
+          <span class="muted">OPTIONAL</span>
+        </div>
+
+        <label for="category">PROJECT CATEGORY</label>
+        <select id="category">
+          <option value="Any">Anything / surprise me</option>
+          <option>Robotics</option>
+          <option>Wearables</option>
+          <option>Internet of Things</option>
+          <option>Audio</option>
+          <option>Gaming</option>
+          <option>Automation</option>
+          <option>Tools & Workshop</option>
+          <option>Home & Everyday</option>
+          <option>Art & Interactive</option>
+          <option>Science & Experiments</option>
+          <option>Retrocomputing</option>
+          <option>Assistive Technology</option>
+          <option>Outdoor & Adventure</option>
+          <option>Networking & Communication</option>
+        </select>
+
+        <label for="level">YOUR BUILD LEVEL</label>
+        <select id="level">
+          <option value="Any">Surprise me</option>
+          <option value="Beginner">Beginner — learning the basics</option>
+          <option value="Intermediate">Intermediate — comfortable with electronics</option>
+          <option value="Advanced">Advanced — ready for a challenge</option>
+          <option value="Unhinged">Unhinged — ambitious, experimental builds</option>
+        </select>
+
+        <label for="budget">ROUGH BUDGET</label>
+        <select id="budget">
+          <option value="Any">Any budget</option>
+          <option value="15">Under $15</option>
+          <option value="40">$15–$40</option>
+          <option value="100">$40–$100</option>
+          <option value="101">$100+</option>
+          <option value="Owned">Use parts I probably already own</option>
+        </select>
+
+        <label for="parts">PARTS / TOOLS YOU HAVE <span class="muted">OPTIONAL</span></label>
+        <textarea id="parts" placeholder="e.g. Arduino Uno, ESP32, LEDs, old speakers, motors, soldering iron..."></textarea>
+
+        <label for="interests">ANY OTHER IDEAS OR REQUIREMENTS <span class="muted">OPTIONAL</span></label>
+        <textarea id="interests" class="small-textarea" placeholder="e.g. Something portable, something I can show off, no 3D printer..."></textarea>
+
+        <button class="generate" id="generate">
+          <span>✳</span> GENERATE A PROJECT <span>↗</span>
+        </button>
+        <p class="button-note">Locally generated. No AI or internet required.</p>
+      </aside>
+
+      <section class="panel output">
+        <div class="section-heading">
+          <span>02 / YOUR NEXT BUILD</span>
+          <span class="muted" id="project-number">AWAITING INPUT</span>
+        </div>
+
+        <div id="empty" class="empty">
+          <div class="empty-icon">✳</div>
+          <h2>Something interesting<br>starts here.</h2>
+          <p>Configure your preferences or just hit generate. You might discover your next obsession.</p>
+          <button class="secondary" id="surprise">SURPRISE ME ↗</button>
+        </div>
+
+        <article id="result" hidden>
+          <div class="result-top">
+            <div class="project-emoji" id="emoji">⚡</div>
+            <div class="tags" id="tags"></div>
+          </div>
+          <h2 id="title"></h2>
+          <p class="pitch" id="pitch"></p>
+
+          <div class="stats">
+            <div><span>DIFFICULTY</span><strong id="difficulty"></strong></div>
+            <div><span>EST. COST</span><strong id="cost"></strong></div>
+            <div><span>BUILD TIME</span><strong id="time"></strong></div>
+          </div>
+
+          <div class="detail-section">
+            <h3>THE CONCEPT</h3>
+            <p id="description"></p>
+          </div>
+
+          <div class="detail-section">
+            <h3>WHAT YOU'LL NEED</h3>
+            <ul id="components"></ul>
+          </div>
+
+          <div class="detail-section">
+            <h3>HOW TO GET STARTED</h3>
+            <ol id="steps"></ol>
+          </div>
+
+          <div class="detail-section highlight">
+            <h3>✳ THE TWIST</h3>
+            <p id="twist"></p>
+          </div>
+
+          <div class="detail-section">
+            <h3>TAKE IT FURTHER</h3>
+            <ul id="upgrades"></ul>
+          </div>
+
+          <div class="detail-section warning">
+            <h3>SAFETY & BUILD NOTES</h3>
+            <p id="safety"></p>
+          </div>
+
+          <div class="result-actions">
+            <button class="generate" id="another">✳ GENERATE ANOTHER</button>
+            <button class="secondary" id="save">♡ SAVE IDEA</button>
+          </div>
+
+          <div class="remix">
+            <span>03 / REMIX THIS IDEA</span>
+            <div class="remix-buttons">
+              <button data-remix="crazier">Make it crazier ↗</button>
+              <button data-remix="easier">Make it easier ↗</button>
+              <button data-remix="cheaper">Make it cheaper ↗</button>
+              <button data-remix="advanced">Level it up ↗</button>
+              <button data-remix="portable">Make it portable ↗</button>
+              <button data-remix="weird">Make it weirder ↗</button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </section>
+
+    <section class="saved-section">
+      <div class="section-heading">
+        <span>04 / YOUR IDEA COLLECTION</span>
+        <button class="text-button" id="clear-saved">CLEAR ALL</button>
+      </div>
+      <div id="saved-list" class="saved-list">
+        <p class="muted">Your saved projects will appear here.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>BUILDLAB / HARDWARE IDEA ENGINE</span>
+      <span>MADE FOR PEOPLE WHO LIKE MAKING THINGS.</span>
+    </footer>
+  </main>
+</body>
+</html>
