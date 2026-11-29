@@ -36,7 +36,7 @@ button { cursor: pointer; }
 .brand {
   color: var(--text);
   text-decoration: none;
-  font-weight: 800;
+  font-weight: 1200;
   letter-spacing: 1px;
   font-size: 17px;
 }
@@ -60,7 +60,7 @@ label, .stats span, .detail-section h3, footer,
   width: 7px;
   height: 7px;
   background: var(--green);
-  border-radius: 50%;
+  border-radius: 75%;
   margin-right: 7px;
 }
 
@@ -99,7 +99,7 @@ label, .stats span, .detail-section h3, footer,
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 24px;
+  padding: 18px;
 }
 
 .section-heading {
@@ -147,7 +147,7 @@ label, .stats span, .detail-section h3, footer,
   border: 0;
   border-radius: 5px;
   background: var(--green);
-  color: #14170e;
+  color: #2f3e11;
   padding: 15px;
   font-weight: 800;
   letter-spacing: .5px;
@@ -222,7 +222,7 @@ label, .stats span, .detail-section h3, footer,
 
 .tag {
   color: var(--green);
-  background: #28301a;
+  background: #637249;
   padding: 6px 9px;
   border-radius: 3px;
   font: 10px 'DM Mono', monospace;
@@ -236,7 +236,7 @@ label, .stats span, .detail-section h3, footer,
 
 .pitch {
   color: var(--green);
-  font-size: 16px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -249,7 +249,7 @@ label, .stats span, .detail-section h3, footer,
   border-radius: 5px;
 }
 
-.stats div { padding: 16px; }
+.stats div { padding: 18px; }
 
 .stats div + div { border-left: 1px solid var(--border); }
 
