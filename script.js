@@ -507,7 +507,7 @@ function renderSaved() {
   list.innerHTML = "";
 
   if (!saved.length) {
-    list.innerHTML = '<p class="muted">Your saved projects will appear here.</p>';
+    list.innerHTML = '<p class="muted">Your favorited projects appear here</p>';
     return;
   }
 
